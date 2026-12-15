@@ -12,7 +12,7 @@ const app = express();
 
 const allowedOrigins=[
   "http://localhost:5173",
-  "https://trip-mate-frontend-p2eo6ej0v-manish-solankis-projects-9d0d6d29.vercel.app"]
+  process.env.FRONTEND_URL]
 app.use(cors({
   origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
