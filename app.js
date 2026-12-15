@@ -10,8 +10,13 @@ import generateTrip from "./routes/generateTrip.js";
 
 const app = express();
 
+const allowedOrigins=[
+  "http://localhost:5173",
+  "https://trip-mate-frontend-p2eo6ej0v-manish-solankis-projects-9d0d6d29.vercel.app"]
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173"
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  credentials: true
 }));
 
 app.use(express.json({ limit: "2mb" }));
